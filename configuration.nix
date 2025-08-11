@@ -32,11 +32,21 @@
     };
   };
 
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  services.xserver.enable = true;
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
   environment.systemPackages = with pkgs; [
   	dolphin-emu-beta
+	usbutils
+	evtest
   ];
+  services.udev.packages = [ pkgs.dolphin-emu-beta ];
+  virtualisation.vmVariant = {
+    virtualisation = {
+      memorySize = 4096;
+      cores = 2;
+    };
+  };
 
   system.stateVersion = "25.11";
 }
